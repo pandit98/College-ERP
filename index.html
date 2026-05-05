@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBDNIIT ERP — Babu Banarasi Das Northern India Institute of Technology</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="login-page" id="loginPage">
+  <div class="login-bg"></div>
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-icon"><img src="logo.svg" alt="BBDNIIT University logo"></div>
+      <div>
+        <h1>BBDNIIT ERP</h1>
+        <p>Babu Banarasi Das Northern India Institute of Technology</p>
+      </div>
+    </div>
+    <div class="login-tabs">
+      <div class="login-tab active" onclick="loginTab('email')">📧 Email Login</div>
+      <div class="login-tab" onclick="loginTab('otp')">🔐 OTP Login</div>
+    </div>
+    <div id="emailForm" class="login-form">
+      <div class="form-group">
+        <label>Select Role</label>
+        <select id="roleSelect">
+          <option value="admin">🛡️ Administrator</option>
+          <option value="faculty">👨‍🏫 Faculty</option>
+          <option value="student" selected>🎓 Student</option>
+          <option value="parent">👨‍👧 Parent</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <div class="input-icon-wrap">
+          <span class="icon">✉️</span>
+          <input type="email" placeholder="Enter your university email" id="loginEmail">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-icon-wrap">
+          <span class="icon">🔒</span>
+          <input type="password" placeholder="Enter your password" value="password123" id="loginPass">
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center; height:44px; margin-top:4px;" onclick="doLogin()">Sign In to ERP →</button>
+      <div class="divider">or quick demo access</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="btn-secondary" style="justify-content:center; font-size:11px;" onclick="quickLogin('admin')">🛡️ Admin Demo</button>
+        <button class="btn-secondary" style="justify-content:center; font-size:11px;" onclick="quickLogin('faculty')">👨‍🏫 Faculty Demo</button>
+        <button class="btn-secondary" style="justify-content:center; font-size:11px;" onclick="quickLogin('student')">🎓 Student Demo</button>
+        <button class="btn-secondary" style="justify-content:center; font-size:11px;" onclick="quickLogin('parent')">👨‍👧 Parent Demo</button>
+      </div>
+    </div>
+    <div id="otpForm" class="login-form" style="display:none;">
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <div class="input-icon-wrap">
+          <span class="icon">📱</span>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <button class="btn-secondary" style="width:100%; justify-content:center;">Send OTP</button>
+      <div class="form-group">
+        <label>Enter OTP</label>
+        <div class="otp-row">
+          <input class="form-group input otp-input" maxlength="1" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);outline:none;">
+          <input class="form-group input otp-input" maxlength="1" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);outline:none;">
+          <input class="form-group input otp-input" maxlength="1" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);outline:none;">
+          <input class="form-group input otp-input" maxlength="1" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);outline:none;">
+          <input class="form-group input otp-input" maxlength="1" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);outline:none;">
+          <input class="form-group input otp-input" maxlength="1" style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);outline:none;">
+        </div>
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center; height:44px;" onclick="doLogin()">Verify & Sign In →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app" id="mainApp" style="display:none;">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><img src="logo.svg" alt="BBDU University logo"></div>
+      <div class="logo-text">
+        <h3>BBDNIIT ERP</h3>
+        <p>Academic Year 2024–25</p>
+      </div>
+    </div>
+
+    <!-- User switcher -->
+    <div class="user-switcher" style="position:relative;">
+      <div class="user-card" onclick="toggleRoleSelector()">
+        <div class="avatar av-student" id="sideAvatar">ST</div>
+        <div class="user-info">
+          <div class="name" id="sideName">Aryan Sharma</div>
+          <div class="role" id="sideRole">B.Tech CSE | Sem 5</div>
+        </div>
+        <span class="role-badge badge-student" id="sideBadge">Student</span>
+      </div>
+      <div class="role-selector" id="roleSelector">
+        <div class="role-option" onclick="switchRole('admin')"><div class="avatar av-admin" style="width:28px;height:28px;font-size:10px;">AD</div><div><div class="name">Dr. R.K. Sharma</div><div class="sub">Administrator</div></div></div>
+        <div class="role-option" onclick="switchRole('faculty')"><div class="avatar av-faculty" style="width:28px;height:28px;font-size:10px;">FA</div><div><div class="name">Prof. Meena Joshi</div><div class="sub">Faculty</div></div></div>
+        <div class="role-option" onclick="switchRole('student')"><div class="avatar av-student" style="width:28px;height:28px;font-size:10px;">ST</div><div><div class="name">Aryan Sharma</div><div class="sub">Student</div></div></div>
+        <div class="role-option" onclick="switchRole('parent')"><div class="avatar av-parent" style="width:28px;height:28px;font-size:10px;">PA</div><div><div class="name">Mr. Ramesh Sharma</div><div class="sub">Parent</div></div></div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="navMenu">
+      <!-- Populated by JS -->
+    </nav>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+    <header class="header">
+      <div class="breadcrumb">
+        <h2 id="pageTitle"><img src="logo.svg" class="page-header-logo" alt="BBDU logo">Dashboard</h2>
+        <p id="pageSubtitle">Welcome back, Aryan 👋</p>
+      </div>
+      <div class="header-actions">
+        <div class="search-bar"><span>🔍</span><input type="text" placeholder="Search anything..." id="globalSearch"></div>
+        <button class="btn-icon" onclick="openChat()">💬</button>
+        <button class="btn-icon" onclick="toggleNotif()">
+          🔔
+          <span class="notif-dot"></span>
+        </button>
+        <button class="btn-icon" style="background:var(--grad1); border-color:transparent; color:#fff;" onclick="logout()">⏻</button>
+      </div>
+    </header>
+
+    <div class="content" id="contentArea">
+      <!-- Pages inserted here -->
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION PANEL -->
+<div class="overlay" id="notifOverlay" onclick="toggleNotif()"></div>
+<div class="notif-panel" id="notifPanel">
+  <div class="notif-header" style="display:flex;align-items:center;justify-content:space-between;">
+    <h3>Notifications</h3>
+    <button class="btn-secondary" style="font-size:11px; height:28px; padding:0 10px;" onclick="toggleNotif()">✕</button>
+  </div>
+  <div class="notif-list" id="notifList"></div>
+</div>
+
+<!-- VOICE BUTTON -->
+<div class="voice-btn" id="voiceBtn" onclick="toggleVoice()" title="Voice Assistant">🎤</div>
+<div class="voice-modal" id="voiceModal">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+    <div style="width:8px;height:8px;border-radius:50%;background:var(--green);"></div>
+    <span style="font-size:13px;font-weight:600;">Campus AI Assistant</span>
+    <button onclick="toggleVoice()" style="margin-left:auto;color:var(--text3);">✕</button>
+  </div>
+  <p style="font-size:12px;color:var(--text2);" id="voiceStatus">Say: "Check my attendance" or "Show timetable"</p>
+  <div class="voice-waveform" id="voiceWave" style="display:none;">
+    <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+    <div class="wave-bar"></div><div class="wave-bar"></div>
+  </div>
+  <div style="margin-top:12px;font-size:12px;color:var(--text2);" id="voiceResult"></div>
+</div>
+
+<!-- CHATBOT -->
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div style="width:32px;height:32px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:14px;">🤖</div>
+    <div>
+      <div style="font-size:13px;font-weight:600;">BBDU AI Assistant</div>
+      <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:5px;"><span class="status-dot"></span>Online</div>
+    </div>
+    <button onclick="closeChat()" style="margin-left:auto;color:var(--text3);">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot"><div class="msg-bubble">👋 Hi! I'm your BBDU campus assistant. Ask me about attendance, fees, exam results, timetable, or anything else!</div></div>
+  </div>
+  <div class="chat-input-wrap">
+    <input class="chat-input" id="chatInput" placeholder="Ask anything..." onkeydown="if(event.key==='Enter') sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalBox">
+    <h3 id="modalTitle"></h3>
+    <p class="subtitle" id="modalSubtitle"></p>
+    <div id="modalContent"></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" id="modalAction" onclick="closeModal()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
